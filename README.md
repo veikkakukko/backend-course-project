@@ -132,8 +132,10 @@ npm run test:coverage
 
 ## Background
 
-Built as the course project for a backend development course at the University of Eastern
-Finland.
+This is coursework for a backend development course at the University of Eastern Finland, built
+by following the course's instructions and assignments. The app was deployed for a short time to
+demonstrate it to the teacher and is no longer running, so there is no live demo. The code is
+kept here as a reference for the backend work.
 
 ## License
 
