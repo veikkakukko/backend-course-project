@@ -89,6 +89,22 @@ router.get("/", async (req, res) => {
     })
 });
 
+// GET /api/questions/random
+router.get("/random", async (req, res) => {
+
+    // raw query since Prisma doesn't support random queries
+    const randomQuestions = await prisma.$queryRaw`
+        SELECT id, q, a, imageUrl
+        FROM questions
+        ORDER BY RAND()
+        LIMIT 10
+    `;
+
+    res.json(randomQuestions)
+
+});
+
+
 // GET /questions/:questionId
 // Show a specific question
 router.get("/:questionId", async (req, res) => {
@@ -238,22 +254,6 @@ router.delete("/:questionId", isOwner, async (req, res) => {
         msg: "Question deleted successfully.",
         question: existingQuestion
     });
-});
-
-
-// GET /api/questions/random
-router.get("/random", async (req, res) => {
-
-    // raw query since Prisma doesn't support random queries
-    const randomQuestions = await prisma.$queryRaw`
-        SELECT id, q, a, imageUrl
-        FROM questions
-        ORDER BY RAND()
-        LIMIT 10
-    `;
-
-    res.json(randomQuestions)
-
 });
 
 
